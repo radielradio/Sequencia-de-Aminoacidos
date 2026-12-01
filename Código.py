@@ -32,23 +32,21 @@ def comparacao(arquivo1, arquivo2): # Def para comparar as duas cadeias de amino
                 print(f"{amino1} || {amino2}")
                 
         total = min(len(linhas1), len(linhas2)) - 2
-
         porcentagem = matches / total * 100
-
-        print(f"\n Quantidade de matches dos {total} é de {matches} e a porcentagem de matches: {porcentagem:.2f}%" )
-        return ""
+        
+    return (f"Quantidade de matches dos {total} aminoacidos deste arquivo é de {matches} e a porcentagem de matches: {porcentagem:.2f}%")
 
 
 # PRIMEIRO PASSO DO TRABALHO, SEPARAÇÃO E EXTRAÇÃO DE CADEIAS
 
 print("\n***PROGRAMA DE EXTRAÇÃO DE CADEIAS E SEQUÊNCIAS DE AMINOÁCIDOS DE ARQUIVO PDB***\n\n")
 
-arquivo_entr = int(input("Selecione o primeiro arquivo de hemoglobina. Digite 1 para o primeiro arquivo (3A0G.pdb) ou 2 para o segundo arquivo (2ZFB.pdb): "))
+arquivo_entr = int(input("Selecione o primeiro arquivo de hemoglobina. Digite 1 para o primeiro arquivo (3A0G.pdb) ou 2 para o segundo arquivo (2ZFB): "))
 
 # Seleção dos arquiiivos de entrada a partir da escolha do usuario com numero 1 e 2
 if arquivo_entr == 1:
     arquivo_entr = "3A0G.pdb"
-    print("\nO arquivo selecionado foi 3A0G.pdb")
+    print("\nO arquivo selecionado foi 3A0G (hemoglobina do Porco da India).pdb")
     cadeia1_arq1 = input("\n Qual a primeira cadeia a ser extraída? (opções disponíveis: A, B) ").upper().strip()
     if cadeia1_arq1 == "A":
         print("\nA cadeia 'A' foi selecionada.")
@@ -67,13 +65,14 @@ if arquivo_entr == 1:
         quest = input("\nDeseja extrair a segunda cadeia deste arquivo? (S/N): ").upper().strip()
         if quest == "S":
             cadeia2_selec1_A = extrair_cadeia(arquivo_entr, "A", "Saida arquivo 1 - cadeia A.csv")
+            print("\nA cadeia 'A' também foi extraída.")
             arquivo1 += ("Saida arquivo 1 - cadeia A.csv",)
 
     
 elif arquivo_entr == 2:
     arquivo_entr = "2ZFB.pdb"
-    print("\nO arquivo selecionado foi 2ZFB.pdb")
-    cadeia1_arq2 = input("\nQual a primeira cadeia a ser extraída? (opções disponíveis: A, B)").upper().strip()
+    print("\nO arquivo selecionado foi 2ZFB(Hemoglobina do Periquito)")
+    cadeia1_arq2 = input("\nQual a primeira cadeia a ser extraída? (opções disponíveis: A, B) ").upper().strip()
     if cadeia1_arq2 == "A":
         print("\nA cadeia 'A' foi selecionada.")
         cadeia1_selec2_A = extrair_cadeia(arquivo_entr, cadeia1_arq2, "Saida arquivo 2 - cadeia A.csv")
@@ -81,6 +80,7 @@ elif arquivo_entr == 2:
         quest2 = input("\nDeseja extrair a segunda cadeia deste arquivo? (S/N): ").upper().strip()
         if quest2 == "S":
             cadeia2_selec2 = extrair_cadeia(arquivo_entr, "B", "Saida arquivo 2 - cadeia B.csv")
+            print ("\nA cadeia 'B' também foi extraída.")
             arquivo2 += ("Saida arquivo 2 - cadeia B.csv",)
 
     elif cadeia1_arq2 == "B":
@@ -90,6 +90,7 @@ elif arquivo_entr == 2:
         quest2 = input("\nDeseja extrair a segunda cadeia deste arquivo? (S/N): ").upper().strip()
         if quest2 == "S":
             cadeia2_selec2 = extrair_cadeia(arquivo_entr, "A", "Saida arquivo 2 - cadeia A.csv")
+            print("\nA cadeia 'A' também foi extraída.")
             arquivo2 += ("Saida arquivo 2 - cadeia A.csv",)
             
 quest3 = input("\nDeseja extrair cadeias do outro arquivo de hemoglobina? (S/N): ").upper().strip()
@@ -97,8 +98,8 @@ quest3 = input("\nDeseja extrair cadeias do outro arquivo de hemoglobina? (S/N):
 if quest3 == "S":
     if arquivo_entr == "3A0G.pdb":
         arquivo_entr2 = "2ZFB.pdb"
-        print("\nO arquivo selecionado foi 2ZFB.pdb")
-        cadeia1_arq2 = input("\nQual a primeira cadeia a ser extraída? (opções disponíveis: A, B)").upper().strip()
+        print("\nO arquivo selecionado foi 2ZFB(Hemoglobina do Periquito)")
+        cadeia1_arq2 = input("\nQual a primeira cadeia a ser extraída? (opções disponíveis: A, B) ").upper().strip()
         if cadeia1_arq2 == "A":
             print("\nA cadeia 'A' foi selecionada.")
             cadeia1_selec2_A = extrair_cadeia(arquivo_entr2, cadeia1_arq2, "Saida arquivo 2 - cadeia A.csv")
@@ -106,6 +107,7 @@ if quest3 == "S":
             quest2 = input("\nDeseja extrair a segunda cadeia deste arquivo? (S/N): ").upper().strip()
             if quest2 == "S":
                 cadeia2_selec2 = extrair_cadeia(arquivo_entr2, "B", "Saida arquivo 2 - cadeia B.csv")
+                print ("\nA cadeia 'B' também foi extraída.")
                 arquivo2 += ("Saida arquivo 2 - cadeia B.csv",)
         elif cadeia1_arq2 == "B":
             print("\nA cadeia 'B' foi selecionada.")
@@ -114,11 +116,12 @@ if quest3 == "S":
             quest2 = input("\nDeseja extrair a segunda cadeia deste arquivo? (S/N): ").upper().strip()
             if quest2 == "S":
                 cadeia2_selec2 = extrair_cadeia(arquivo_entr2, "A", "Saida arquivo 2 - cadeia A.csv")
+                print("\nA cadeia 'A' também foi extraída.")
                 arquivo2 += ("Saida arquivo 2 - cadeia A.csv",)
     elif arquivo_entr == "2ZFB.pdb":
         arquivo_entr2 = "3A0G.pdb"
-        print("\nO arquivo selecionado foi 3A0G.pdb")
-        cadeia1_arq1 = input("\nQual a primeira cadeia a ser extraída? (opções disponíveis: A, B)").upper().strip()
+        print("\nO arquivo selecionado foi 3A0G (hemoglobina do Porco da India).pdb")
+        cadeia1_arq1 = input("\nQual a primeira cadeia a ser extraída? (opções disponíveis: A, B) ").upper().strip()
         if cadeia1_arq1 == "A":
             print("\nA cadeia 'A' foi selecionada.")
             cadeia1_selec1_A = extrair_cadeia(arquivo_entr2, cadeia1_arq1, "Saida arquivo 1 - cadeia A.csv")
@@ -126,6 +129,7 @@ if quest3 == "S":
             quest2 = input("\nDeseja extrair a segunda cadeia deste arquivo? (S/N): ").upper().strip()
             if quest2 == "S":
                 cadeia2_selec1_B = extrair_cadeia(arquivo_entr2, "B", "Saida arquivo 1 - cadeia B.csv")
+                print("\nA cadeia 'B' também foi extraída.")
                 arquivo1 += ("Saida arquivo 1 - cadeia B.csv",)
         elif cadeia1_arq1 == "B":
             print("\nA cadeia 'B' foi selecionada.")
@@ -134,6 +138,7 @@ if quest3 == "S":
             quest2 = input("\nDeseja extrair a segunda cadeia deste arquivo? (S/N): ").upper().strip()
             if quest2 == "S":
                 cadeia2_selec1_A = extrair_cadeia(arquivo_entr2, "A", "Saida arquivo 1 - cadeia A.csv")
+                print("\nA cadeia 'A' também foi extraída.")
                 arquivo1 += ("Saida arquivo 1 - cadeia A.csv",)
 
 
@@ -174,21 +179,34 @@ while comp not in ["S", "N"]:
 if comp == "S":
     if len(arquivo1) == 1 and len(arquivo2) == 1:
         compr = comparacao(arquivo1[0], arquivo2[0])
-        print ("\nComparação dos arquivos feita\n", compr)
+        print("\nComparação dos arquivos feita")
+        print(compr)
+        
     elif len(arquivo1) == 2 and len(arquivo2) == 1:
         comp1 = comparacao(arquivo1[0], arquivo2[0])
         comp2 = comparacao(arquivo1[1], arquivo2[0])
-        print ("\nComparação dos arquivos feita\n", comp1, comp2)
+        print("\nComparação dos arquivos feita")
+        print(comp1)
+        print(comp2)
+        
     elif len(arquivo1) == 1 and len(arquivo2) == 2:
         comp1 = comparacao(arquivo1[0], arquivo2[0])
         comp2 = comparacao(arquivo1[0], arquivo2[1])
-        print ("\nComparação dos arquivos feita\n", comp1, comp2)
+        print ("\nComparação dos arquivos feita\n")
+        print(comp1)
+        print(comp2)
+        
     elif len(arquivo1) == 2 and len(arquivo2) == 2:
         comp1 = comparacao(arquivo1[0], arquivo2[0])
         comp2 = comparacao(arquivo1[0], arquivo2[1])
         comp3 = comparacao(arquivo1[1], arquivo2[0])
         comp4 = comparacao(arquivo1[1], arquivo2[1])
-        print ("\nComparação dos arquivos feita\n", comp1, comp2, comp3, comp4)
+
+        print ("\nComparação dos arquivos feita\n")
+        print(comp1)
+        print(comp2)
+        print(comp3)
+        print(comp4)
 else:
     print("\nComparação dos arquivos não realizada por falta de outro arquivo :(( \n")
 
@@ -209,6 +227,6 @@ for caminho_arquivo in todos_arquivos: # Numero da porcntagem de cada amin. nos 
 
         porcentagem = quantidade / len(aminoacidos) * 100
 
-        print(f"{aminoacido}: {porcentagem:.2f}%", end = " ")
+        print(f"{aminoacido}: {porcentagem:.2f}%", end = ";  ")
         
-print ("\n Fim do programa :P")
+print ("\n\n Fim do programa :P")
